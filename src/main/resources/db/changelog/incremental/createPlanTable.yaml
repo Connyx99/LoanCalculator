@@ -1,0 +1,98 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-installment-plan-table
+      author: ag
+      changes:
+        - createTable:
+            schema: loan_calculator
+            tableName: installment_plan
+            columns:
+              - column:
+                  name: plan_id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: loan_amount
+                  type: NUMBER(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: annual_interest_rate
+                  type: NUMBER(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: number_months
+                  type: NUMBER(10,2)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: create-details-table
+      author: ag
+      changes:
+        - createTable:
+            schema: loan_calculator
+            tableName: plan_details
+            columns:
+              - column:
+                    name: detail_id
+                    type: BIGINT
+                    autoIncrement: true
+                    constraints:
+                      primaryKey: true
+                      nullable: false
+              - column:
+                  name: plan_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: month_order
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: payment_amount
+                  type: NUMBER(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: principal_amount
+                  type: NUMBER(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: interest_amount
+                  type: NUMBER(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: balance_owned
+                  type: NUMBER(10,2)
+                  constraints:
+                    nullable: false
+  - changeSet:
+     id: foreign_key_plan_details
+     author: ag
+     changes:
+       - addForeignKeyConstraint:
+           schema: loan_calculator
+           baseTableName: plan_details
+           baseColumnNames: plan_id
+           referencedTableName: installment_plan
+           referencedColumnNames: plan_id
+           constraintName: fk_detail_plan
+           onDelete: RESTRICT
+           onUpdate: CASCADE
+  - changeSet:
+      id: add-autoincrement
+      author: ag
+      changes:
+        - addAutoIncrement:
+            schemaName: loan_calculator
+            tableName: installment_plan
+            columnName: plan_id
+            generationType: ALWAYS
